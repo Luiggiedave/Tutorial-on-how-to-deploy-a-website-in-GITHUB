@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Deploy a Website on GitHub Pages</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      background: #111;
+      color: #f5f5f5;
+      overflow: hidden;
+    }
+
+    .slide {
+      display: none;
+      height: 100vh;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 60px;
+      text-align: center;
+      transition: opacity 0.8s ease;
+    }
+
+    .active {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      opacity: 1;
+    }
+
+    h1, h2 {
+      margin-bottom: 20px;
+      color: #00bcd4;
+    }
+
+    p {
+      font-size: 1.2em;
+      max-width: 800px;
+    }
+
+    img {
+      max-width: 70%;
+      border-radius: 10px;
+      margin-top: 20px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+    }
+
+    /* Navigation */
+    .nav {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 30px;
+    }
+
+    button {
+      background: #00bcd4;
+      border: none;
+      color: white;
+      font-size: 18px;
+      padding: 12px 28px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #0097a7;
+    }
+
+    /* Progress bar */
+    .progress {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      height: 6px;
+      background: #00bcd4;
+      width: 0%;
+      transition: width 0.5s;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Slide 1 -->
+  <div class="slide active">
+    <h1>How to Deploy a Website on GitHub Pages</h1>
+    <p>A step-by-step professional guide</p>
+    <img src="logo.png" alt="GitHub Logo">
+  </div>
+
+  <!-- Slide 2 -->
+  <div class="slide">
+    <h2>Step 1: Go to GitHub</h2>
+    <p>Open <b>github.com</b> in your browser.</p>
+    <img src="1.png" alt="GitHub Home">
+  </div>
+
+  <!-- Slide 3 -->
+  <div class="slide">
+    <h2>Step 2: Login or Sign Up</h2>
+    <p>If you already have an account, login. Otherwise, create a new account.</p>
+    <img src="2.png" alt="GitHub Login">
+  </div>
+
+  <!-- Slide 4 -->
+  <div class="slide">
+    <h2>Step 3: Create a New Repository</h2>
+    <p>Click on <b>New Repository</b>, give it a name, and make it public.</p>
+    <img src="3.png" alt="New Repository">
+  </div>
+
+  <!-- Slide 5 -->
+  <div class="slide">
+    <h2>Step 4: Upload Website Files</h2>
+    <p>Upload <code>index.html</code>, CSS, JS, and any assets into your repository.</p>
+    <img src="4.png" alt="Upload Files">
+  </div>
+
+  <!-- Slide 6 -->
+  <div class="slide">
+    <h2>Step 5: Enable GitHub Pages</h2>
+    <p>Go to <b>Settings → Pages</b>, select branch <b>main</b>, and save.</p>
+    <img src="5.png" alt="Enable Pages">
+  </div>
+
+  <!-- Slide 7 -->
+  <div class="slide">
+    <h2>Step 6: Open Your Website</h2>
+    <p>Your website will be live at: <br>
+       <b>https://username.github.io/repository-name/</b></p>
+    <img src="6.png" alt="Live Website">
+  </div>
+
+  <!-- Slide 8 -->
+  <div class="slide">
+    <h1>🎉 Congratulations!</h1>
+    <p>Your website is now live on GitHub Pages.</p>
+  </div>
+
+  <!-- Navigation -->
+  <div class="nav">
+    <button onclick="prevSlide()">⬅ Prev</button>
+    <button onclick="nextSlide()">Next ➡</button>
+  </div>
+
+  <!-- Progress Bar -->
+  <div class="progress" id="progress"></div>
+
+  <script>
+    let slides = document.querySelectorAll('.slide');
+    let current = 0;
+    let progress = document.getElementById('progress');
+
+    function showSlide(index) {
+      slides[current].classList.remove('active');
+      current = (index + slides.length) % slides.length;
+      slides[current].classList.add('active');
+      updateProgress();
+    }
+
+    function nextSlide() {
+      showSlide(current + 1);
+    }
+
+    function prevSlide() {
+      showSlide(current - 1);
+    }
+
+    function updateProgress() {
+      let percent = ((current + 1) / slides.length) * 100;
+      progress.style.width = percent + "%";
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === "ArrowRight") nextSlide();
+      if (e.key === "ArrowLeft") prevSlide();
+    });
+
+    updateProgress();
+  </script>
+</body>
+</html>
